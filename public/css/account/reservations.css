@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --primary-color: #603ac4;
+  --primary-hover: #7851d4;
+
+  --bg-color: #ffffff;
+  --surface-color: #f6f6fb;
+  --border-color: #dedede;
+
+  --nav-bg: #f4f0ff;
+  --nav-border: #e0d4ff;
+
+  --hover-color: #613ac413;
+  --secondary-color: #613ac407;
+  --secondary-hover: #613ac47a;
+
+  --text-main: #1a1a1a;
+  --text-light: #666;
+}
+
+[data-theme="dark"] {
+  --primary-color: #b49cff;
+  --primary-hover: #d0c1ff;
+
+  --bg-color: #050510;
+  --surface-color: #11111f;
+  --border-color: #252542;
+
+  --nav-bg: #0c0c1a;
+  --nav-border: #252542;
+
+  --hover-color: #ffffff0f;
+  --secondary-color: #ffffff05;
+  --secondary-hover: #ffffff1f;
+
+  --text-main: #f5f5ff;
+  --text-light: #bbbbd9;
+}
+
+section.reservations .navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 50px;
+}
+
+section.reservations .navigation .container {
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, 2vw, 15px);
+}
+
+section.reservations .navigation .search-container {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1vw, 12px);
+    padding: 0 clamp(10px, 2vw, 15px);
+    border-radius: 999px;
+    border: var(--secondary-hover) 1px solid;
+    transition: 0.25s ease;
+}
+
+section.reservations .navigation .search-container input {
+    width: clamp(180px, 25vw, 280px);
+    padding: 10px clamp(10px, 2vw, 18px);
+    border: none;
+    font-size: clamp(11px, 1.2vw, 14px);
+    color: var(--primary-color);
+    background-color: transparent;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+section.reservations .navigation .search-container input::placeholder {
+    color: var(--primary-color);
+    opacity: 0.8;
+}
+
+section.reservations .navigation .search-container:hover {
+    border-color: var(--primary-color);
+    background-color: var(--secondary-color);
+    box-shadow: 0 0 8px var(--secondary-hover);
+}
+
+section.reservations .navigation .search-container input:hover {
+    color: var(--primary-hover);
+}
+
+section.reservations .navigation .search-container:focus-within {
+    border-color: var(--primary-color);
+    background-color: var(--secondary-color);
+    box-shadow: 0 0 10px var(--secondary-hover);
+}
+
+section.reservations .navigation svg {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+section.reservations .navigation svg * {
+    stroke: var(--primary-color);
+}
+
+section.reservations .navigation svg:hover {
+    transform: scale(1.1);
+}
+
+section.reservations .navigation svg.order {
+    width: clamp(35px, 3vw, 50px);
+    height: clamp(35px, 3vw, 50px);
+}
+
+section.reservations .navigation input[type="date"] {
+    padding: 10px clamp(10px, 2vw, 18px);
+    font-size: clamp(11px, 1.2vw, 14px);
+    color: var(--primary-color);
+    background-color: transparent;
+    border: 1px solid var(--secondary-hover);
+    border-radius: 999px;
+    outline: none;
+    transition: 0.25s ease;
+    cursor: pointer;
+}
+
+section.reservations .navigation input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(36%) sepia(66%) saturate(600%) hue-rotate(230deg) brightness(90%) contrast(90%);
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.25s ease;
+}
+
+section.reservations .navigation input[type="date"]:hover {
+    border-color: var(--primary-color);
+    background-color: var(--secondary-color);
+    box-shadow: 0 0 8px var(--secondary-hover);
+}
+
+section.reservations .navigation input[type="date"]:focus {
+    border-color: var(--primary-color);
+    background-color: var(--secondary-color);
+    box-shadow: 0 0 10px var(--secondary-hover);
+}
+
+section.reservations .navigation input[type="date"]:not(:focus):empty::before {
+    color: var(--primary-color);
+}

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="shortcut icon" type="image/png" href="./assets/logo_white.png">
+    <link rel="apple-touch-icon" href="./assets/logo.png">
+    <link rel="stylesheet" href="./css/popup.css" />
+    <link rel="stylesheet" href="./css/index/index.css">
+    <link rel="stylesheet" href="./css/index/reservations.css">
+
+    <title>Oihan Barber | Barbier & Coiffeur Homme à Biarritz</title>
+    <meta name="description" content="Oihan Barber à Biarritz – Salon de coiffure et barbier pour homme. Précision, style et convivialité. Réservez en ligne votre coupe ou barbe dès maintenant.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Oihan Barber">
+    <meta name="keywords" content="barbier Biarritz, coiffeur homme Biarritz, salon homme, coupe homme, taille de barbe, Oihan Barber, barbershop Pays Basque">
+    <link rel="canonical" href="https://www.oihanbarber.fr/">
+
+    <meta property="og:title" content="Oihan Barber | Barbier & Coiffeur Homme à Biarritz">
+    <meta property="og:description" content="Plus qu’une coupe, une expérience. Réservez votre rendez-vous dans notre salon moderne à Biarritz.">
+    <meta property="og:image" content="https://www.oihanbarber.fr/assets/logo.png">
+    <meta property="og:url" content="https://www.oihanbarber.fr/">
+    <meta property="og:type" content="website">
+</head>
+<body>
+    <header>
+        <div class="video-container">
+           <video 
+                id="bgVideo" 
+                preload="auto" 
+                autoplay 
+                loop 
+                muted 
+                playsinline 
+                webkit-playsinline
+                x-webkit-airplay="allow"
+            >
+                <source src="./assets/bg-video.mp4" type="video/mp4">
+            </video>
+        </div>
+        <nav>
+            <ul>
+                <li id="gallery">Galerie</li>
+                <li id="map">Localisation</li>
+                <li id="about">A propos</li>
+            </ul>
+            <img src="./assets/logo_white.png" class="logo" alt="Logo Oihan Barber – Barbier à Biarritz">
+
+            <div class="btn">
+            <% if (user) { %>
+                <button class="account" onclick="window.parent.location.href='/account'">Mon compte</button>
+            <% } else { %>
+                <button class="connect">Se connecter</button>
+            <% } %>
+            <button type="button" class="reservation">Réserver</button>
+            </div>
+
+            <button type="button" class="reservation btn-responsive">Réserver</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        <div class="waves muted" id="waves">
+             <div class="icon" id="soundIcon">
+                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14 3.00001C14 1.07799 11.5532 0.262376 10.4 1.8L6.5 7H4C2.34315 7 1 8.34315 1 10V14C1 15.6569 2.34315 17 4 17H6.49356L10.3878 22.3049C11.5313 23.8627 14 23.0539 14 21.1214V3.00001ZM8.1 8.2L12 3V21.1214L8.10581 15.8165C7.72901 15.3032 7.13031 15 6.49356 15H4C3.44772 15 3 14.5523 3 14V10C3 9.44772 3.44772 9 4 9H6.5C7.12951 9 7.72229 8.70361 8.1 8.2Z" fill="#0F0F0F"/>
+                <path d="M21.2929 8.57094C21.6834 8.18041 22.3166 8.18042 22.7071 8.57094C23.0976 8.96146 23.0976 9.59463 22.7071 9.98515L20.7603 11.9319L22.7071 13.8787C23.0976 14.2692 23.0976 14.9024 22.7071 15.2929C22.3166 15.6834 21.6834 15.6834 21.2929 15.2929L19.3461 13.3461L17.3994 15.2929C17.0088 15.6834 16.3757 15.6834 15.9852 15.2929C15.5946 14.9023 15.5946 14.2692 15.9852 13.8787L17.9319 11.9319L15.9852 9.98517C15.5946 9.59464 15.5946 8.96148 15.9852 8.57096C16.3757 8.18043 17.0088 8.18043 17.3994 8.57096L19.3461 10.5177L21.2929 8.57094Z" fill="#0F0F0F"/>
+                </svg>
+            </div>
+            <div class="bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="gallery">
+            <figure class="photo" data-caption="Première image">
+                <img src="" class="first-img" alt="Coupe de cheveux moderne réalisée par Oihan Barber à Biarritz">
+            </figure>
+
+            <div class="gallery-container">
+                <div class="img-container">
+                    <figure class="photo" data-caption="Seconde image">
+                        <img src="" class="second-img" alt="Taille de barbe soignée au salon Oihan Barber">
+                    </figure>
+                    <figure class="photo" data-caption="Troisième image">
+                        <img src="" class="third-img" alt="Client satisfait au barbershop Oihan Barber à Biarritz">
+                    </figure>
+                </div>
+                <div class="text-container">
+                    <h1>Des styles qui parlent d'eux-mêmes</h1>
+                    <p>parcourez la galerie et découvrez un univers où chaque coupe et chaque barbe deviennent une signature. Ces images reflètent la précision des gestes, l'élégance des styles et l'ambiance conviviale d'un lieu pensé pour vous inspirer.</p>
+                </div>
+                <div class="navigation">
+                    <svg width="119" height="38" viewBox="0 0 119 38" fill="none"><path d="M116.018 21.5C117.398 21.5 118.518 20.3807 118.518 19C118.518 17.6193 117.398 16.5 116.018 16.5V19V21.5ZM1.23211 17.2322C0.2558 18.2085 0.2558 19.7915 1.23211 20.7678L17.142 36.6777C18.1183 37.654 19.7012 37.654 20.6775 36.6777C21.6539 35.7014 21.6539 34.1184 20.6775 33.1421L6.53541 19L20.6775 4.85786C21.6539 3.88155 21.6539 2.29864 20.6775 1.32233C19.7012 0.34602 18.1183 0.34602 17.142 1.32233L1.23211 17.2322ZM116.018 19V16.5L2.99988 16.5V19V21.5L116.018 21.5V19Z" fill="#603AC4"/></svg>
+                    <div class="point-container">
+                        <div class="point active"></div>
+                        <div class="point"></div>
+                        <div class="point"></div>
+                        <div class="point"></div>
+                        <div class="point"></div>
+                        <div class="point"></div>
+                    </div>
+                    <svg width="119" height="38" viewBox="0 0 119 38" fill="none"><path d="M3 16.5C1.61929 16.5 0.5 17.6193 0.5 19C0.5 20.3807 1.61929 21.5 3 21.5V19V16.5ZM117.785 20.7678C118.762 19.7915 118.762 18.2085 117.785 17.2322L101.876 1.32233C100.899 0.34602 99.3163 0.34602 98.34 1.32233C97.3637 2.29864 97.3637 3.88155 98.34 4.85786L112.482 19L98.34 33.1421C97.3637 34.1184 97.3637 35.7014 98.34 36.6777C99.3163 37.654 100.899 37.654 101.876 36.6777L117.785 20.7678ZM3 19V21.5H116.018V19V16.5H3V19Z" fill="#603AC4"/></svg>
+                </div>
+            </div>
+        </section>
+        <section class="map">
+            <div class="description-container">
+                <p>Retrouvez-nous facilement et venez profiter de votre moment de détente au cœur de Biarritz. Notre salon vous accueille dans un lieu pensé pour allier style, convivialité et savoir-faire. Laissez la carte vous guider jusqu'à votre prochain rendez-vous.</p>
+                <div class="locate-container">
+                    <svg width="28" height="38" viewBox="0 0 28 38" fill="none">
+                        <path d="M14 0.25C6.40625 0.25 0.25 6.40625 0.25 14C0.25 26.5 12.75 37.75 14 37.75C15.25 37.75 27.75 26.5 27.75 14C27.75 6.40625 21.5938 0.25 14 0.25ZM14 19C11.2387 19 9 16.7612 9 14C9 11.2387 11.2387 9 14 9C16.7612 9 19 11.2387 19 14C19 16.7612 16.7612 19 14 19Z" fill="#603AC4"/>
+                    </svg>
+                    <p>7 Avenue Charles Floquet Biarritz</p>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2781.358642678158!2d-1.5551214844330203!3d43.48315187912652!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd51ff2dfced2f2b%3A0x77c5c0edc3b3e4c1!2s7%20Avenue%20Charles%20Floquet%2C%2064250%20Biarritz%2C%20France!5e0!3m2!1sfr!2sus!4v1694600000000!5m2!1sfr!2sus"
+                    style="width:100%; height:clamp(300px, 50vh, 300px); border:0; border-radius: 10px;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+        <section class="about">
+            <img src="./assets/about.jpg" alt="Intérieur du salon Oihan Barber à Biarritz">
+            <div class="text-container">
+                <h1>Plus qu'une coupe, une expérience.</h1>
+                <p>
+                    Chez OIHAN BARBER, nous donnons aux hommes l'envie de prendre soin d'eux.
+                    Ici, chaque rendez-vous est bien plus qu'un passage chez le coiffeur : c'est un moment pour ralentir, souffler et se reconnecter à soi.
+                    <br><br>Nous avons imaginé notre salon comme un lieu de convivialité et de style, où la précision du geste rencontre une ambiance chaleureuse. Chaque détail compte, du premier coup de ciseaux jusqu'à l'énergie que vous emportez en sortant.
+                    <br><br>Parce que prendre soin de soi ne se limite pas à l'apparence, nous croyons qu'un passage chez nous doit être une vraie parenthèse de détente – un instant rien qu'à vous, dans un quotidien qui va trop vite.
+                </p>
+                <div class="bottom-container">
+                    <div class="instagram-container">
+                        <svg width="45" height="45" viewBox="0 0 45 45" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M22.5 33.75C28.7132 33.75 33.75 28.7132 33.75 22.5C33.75 16.2868 28.7132 11.25 22.5 11.25C16.2868 11.25 11.25 16.2868 11.25 22.5C11.25 28.7132 16.2868 33.75 22.5 33.75ZM22.5 30C26.6421 30 30 26.6421 30 22.5C30 18.3579 26.6421 15 22.5 15C18.3579 15 15 18.3579 15 22.5C15 26.6421 18.3579 30 22.5 30Z" fill="#603AC4"/><path d="M33.75 9.375C32.7144 9.375 31.875 10.2145 31.875 11.25C31.875 12.2855 32.7144 13.125 33.75 13.125C34.7856 13.125 35.625 12.2855 35.625 11.25C35.625 10.2145 34.7856 9.375 33.75 9.375Z" fill="#603AC4"/><path fill-rule="evenodd" clip-rule="evenodd" d="M3.10117 8.01761C1.875 10.4241 1.875 13.5744 1.875 19.875V25.125C1.875 31.4256 1.875 34.5759 3.10117 36.9823C4.17975 39.0992 5.90077 40.8203 8.01761 41.8988C10.4241 43.125 13.5744 43.125 19.875 43.125H25.125C31.4256 43.125 34.5759 43.125 36.9823 41.8988C39.0992 40.8203 40.8203 39.0992 41.8988 36.9823C43.125 34.5759 43.125 31.4256 43.125 25.125V19.875C43.125 13.5744 43.125 10.4241 41.8988 8.01761C40.8203 5.90077 39.0992 4.17975 36.9823 3.10117C34.5759 1.875 31.4256 1.875 25.125 1.875H19.875C13.5744 1.875 10.4241 1.875 8.01761 3.10117C5.90077 4.17975 4.17975 5.90077 3.10117 8.01761ZM25.125 5.625H19.875C16.6628 5.625 14.4792 5.62792 12.7914 5.76581C11.1473 5.90014 10.3066 6.14361 9.72008 6.44244C8.30886 7.16151 7.16151 8.30886 6.44244 9.72008C6.14361 10.3066 5.90014 11.1473 5.76581 12.7914C5.62792 14.4792 5.625 16.6628 5.625 19.875V25.125C5.625 28.3372 5.62792 30.5207 5.76581 32.2086C5.90014 33.8528 6.14361 34.6935 6.44244 35.28C7.16151 36.6911 8.30886 37.8384 9.72008 38.5575C10.3066 38.8564 11.1473 39.0999 12.7914 39.2342C14.4792 39.372 16.6628 39.375 19.875 39.375H25.125C28.3372 39.375 30.5207 39.372 32.2086 39.2342C33.8528 39.0999 34.6935 38.8564 35.28 38.5575C36.6911 37.8384 37.8384 36.6911 38.5575 35.28C38.8564 34.6935 39.0999 33.8528 39.2342 32.2086C39.372 30.5207 39.375 28.3372 39.375 25.125V19.875C39.375 16.6628 39.372 14.4792 39.2342 12.7914C39.0999 11.1473 38.8564 10.3066 38.5575 9.72008C37.8384 8.30886 36.6911 7.16151 35.28 6.44244C34.6935 6.14361 33.8528 5.90014 32.2086 5.76581C30.5207 5.62792 28.3372 5.625 25.125 5.625Z" fill="#603AC4"/></svg>
+                        <p onclick="window.open('https://www.instagram.com/oihanbarber', '_blank')">@oihanbarber</p>
+                    </div>
+                    <button class="more" onclick="window.open('https://www.instagram.com/oihanbarber', '_blank')">En savoir plus</button>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+    <footer>
+        <div class="footer-content">
+            <!-- Marque -->
+            <div class="footer-section footer-brand">
+                <div class="logo-container">
+                    <img src="./assets/logo_white.png" alt="Logo du salon Oihan Barber à Biarritz">
+                </div>
+                <p>Plus qu'une coupe, une expérience. Nous donnons aux hommes l'envie de prendre soin d'eux dans un lieu de convivialité et de style.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/oihanbarber" target="_blank" aria-label="Instagram">
+                        <svg viewBox="0 0 45 45" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M22.5 33.75C28.7132 33.75 33.75 28.7132 33.75 22.5C33.75 16.2868 28.7132 11.25 22.5 11.25C16.2868 11.25 11.25 16.2868 11.25 22.5C11.25 28.7132 16.2868 33.75 22.5 33.75ZM22.5 30C26.6421 30 30 26.6421 30 22.5C30 18.3579 26.6421 15 22.5 15C18.3579 15 15 18.3579 15 22.5C15 26.6421 18.3579 30 22.5 30Z" fill="#FFFCF4"/>
+                            <path d="M33.75 9.375C32.7144 9.375 31.875 10.2145 31.875 11.25C31.875 12.2855 32.7144 13.125 33.75 13.125C34.7856 13.125 35.625 12.2855 35.625 11.25C35.625 10.2145 34.7856 9.375 33.75 9.375Z" fill="#FFFCF4"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M3.10117 8.01761C1.875 10.4241 1.875 13.5744 1.875 19.875V25.125C1.875 31.4256 1.875 34.5759 3.10117 36.9823C4.17975 39.0992 5.90077 40.8203 8.01761 41.8988C10.4241 43.125 13.5744 43.125 19.875 43.125H25.125C31.4256 43.125 34.5759 43.125 36.9823 41.8988C39.0992 40.8203 40.8203 39.0992 41.8988 36.9823C43.125 34.5759 43.125 31.4256 43.125 25.125V19.875C43.125 13.5744 43.125 10.4241 41.8988 8.01761C40.8203 5.90077 39.0992 4.17975 36.9823 3.10117C34.5759 1.875 31.4256 1.875 25.125 1.875H19.875C13.5744 1.875 10.4241 1.875 8.01761 3.10117C5.90077 4.17975 4.17975 5.90077 3.10117 8.01761ZM25.125 5.625H19.875C16.6628 5.625 14.4792 5.62792 12.7914 5.76581C11.1473 5.90014 10.3066 6.14361 9.72008 6.44244C8.30886 7.16151 7.16151 8.30886 6.44244 9.72008C6.14361 10.3066 5.90014 11.1473 5.76581 12.7914C5.62792 14.4792 5.625 16.6628 5.625 19.875V25.125C5.625 28.3372 5.62792 30.5207 5.76581 32.2086C5.90014 33.8528 6.14361 34.6935 6.44244 35.28C7.16151 36.6911 8.30886 37.8384 9.72008 38.5575C10.3066 38.8564 11.1473 39.0999 12.7914 39.2342C14.4792 39.372 16.6628 39.375 19.875 39.375H25.125C28.3372 39.375 30.5207 39.372 32.2086 39.2342C33.8528 39.0999 34.6935 38.8564 35.28 38.5575C36.6911 37.8384 37.8384 36.6911 38.5575 35.28C38.8564 34.6935 39.0999 33.8528 39.2342 32.2086C39.372 30.5207 39.375 28.3372 39.375 25.125V19.875C39.375 16.6628 39.372 14.4792 39.2342 12.7914C39.0999 11.1473 38.8564 10.3066 38.5575 9.72008C37.8384 8.30886 36.6911 7.16151 35.28 6.44244C34.6935 6.14361 33.8528 5.90014 32.2086 5.76581C30.5207 5.62792 28.3372 5.625 25.125 5.625Z" fill="#FFFCF4"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 17.9895 4.3882 22.954 10.125 23.8542V15.4688H7.07812V12H10.125V9.35625C10.125 6.34875 11.9166 4.6875 14.6576 4.6875C15.9701 4.6875 17.3438 4.92188 17.3438 4.92188V7.875H15.8306C14.34 7.875 13.875 8.80008 13.875 9.75V12H17.2031L16.6711 15.4688H13.875V23.8542C19.6118 22.954 24 17.9895 24 12Z" fill="#FFFCF4"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.tiktok.com" target="_blank" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" fill="#FFFCF4"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="#gallery">Galerie</a></li>
+                    <li><a href="#map">Localisation</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#review">Avis clients</a></li>
+                    <li><a href="#reservation">Réserver</a></li>
+                </ul>
+            </div>
+
+            <!-- Informations légales -->
+            <div class="footer-section">
+                <h3>Légal</h3>
+                <ul>
+                    <li><a href="/terms#conditions">Conditions d'utilisation</a></li>
+                    <li><a href="/terms#privacy">Politique de confidentialité</a></li>
+                    <li><a href="/terms#mentions-legales">Mentions légales</a></li>
+                    <li><a href="/terms#cookies">Politique des cookies</a></li>
+                    <li><a href="/terms#cgv">CGV</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <svg viewBox="0 0 28 38" fill="none">
+                            <path d="M14 0.25C6.40625 0.25 0.25 6.40625 0.25 14C0.25 26.5 12.75 37.75 14 37.75C15.25 37.75 27.75 26.5 27.75 14C27.75 6.40625 21.5938 0.25 14 0.25ZM14 19C11.2387 19 9 16.7612 9 14C9 11.2387 11.2387 9 14 9C16.7612 9 19 11.2387 19 14C19 16.7612 16.7612 19 14 19Z" fill="#FFFCF4"/>
+                        </svg>
+                        <span>7 Avenue Charles Floquet<br>64250 Biarritz, France</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#FFFCF4"/>
+                        </svg>
+                        <span>+33 6 16 48 45 64</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#FFFCF4"/>
+                        </svg>
+                        <span>contact@oihanbarber.fr</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Oihan Barber. Tous droits réservés.</p>
+            <div class="footer-bottom-links">
+                <a href="/plan-du-site">Plan du site</a>
+                <a href="/accessibilite">Accessibilité</a>
+                <a href="/contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <section class="overlay">
+        <form id="connection-form" method="post">
+            <div class="form-header">
+                <div class="title">
+                    <h1>Connexion</h1>
+                    <div class="back-btn">
+                        <svg width="38" height="16" viewBox="0 0 38 16" fill="none"><path d="M0.29268 7.29289C-0.0978447 7.68342 -0.0978447 8.31658 0.29268 8.70711L6.65664 15.0711C7.04716 15.4616 7.68033 15.4616 8.07085 15.0711C8.46138 14.6805 8.46138 14.0474 8.07085 13.6569L2.414 8L8.07085 2.34315C8.46138 1.95262 8.46138 1.31946 8.07085 0.928932C7.68033 0.538408 7.04716 0.538408 6.65664 0.928932L0.29268 7.29289ZM37.0137 8V7L0.999786 7V8V9L37.0137 9V8Z" fill="#262626"/></svg>
+                        <p>Retour</p>
+                    </div>
+                </div>
+                <p>Connectez-vous pour accéder à votre espace</p>
+            </div>
+            <div class="inputs-container">
+                <div class="input-container">
+                    <label for="login-email">Email</label>
+                    <input type="email" name="login-email" id="login-email" placeholder="nom@exemple.com" required>
+                </div>
+                <div class="input-container">
+                    <label for="login-password">Mot de passe</label>
+                    <input type="password" name="login-password" id="login-password" placeholder="••••••••••••" required>
+                    <span class="password-toggle" onclick="togglePassword('login-password')"></span>
+                </div>
+                <div class="remember-me-container">
+                    <input type="checkbox" name="remember-me" id="remember-me">
+                    <label for="remember-me">Se souvenir de moi</label>
+                </div>
+            </div>
+
+            <p class="error-message" id="login-error"></p>
+
+            <button type="submit">Se connecter</button>
+            <p class="forgot-password">Mot de passe oublié ?</p>
+            <p class="switch">Pas encore de compte ? <span>Inscrivez-vous</span></p>
+        </form>
+
+        <form id="register-form" method="post">
+            <div class="form-header">
+                <div class="title">
+                    <h1>Inscription</h1>
+                    <div class="back-btn">
+                        <svg width="38" height="16" viewBox="0 0 38 16" fill="none"><path d="M0.29268 7.29289C-0.0978447 7.68342 -0.0978447 8.31658 0.29268 8.70711L6.65664 15.0711C7.04716 15.4616 7.68033 15.4616 8.07085 15.0711C8.46138 14.6805 8.46138 14.0474 8.07085 13.6569L2.414 8L8.07085 2.34315C8.46138 1.95262 8.46138 1.31946 8.07085 0.928932C7.68033 0.538408 7.04716 0.538408 6.65664 0.928932L0.29268 7.29289ZM37.0137 8V7L0.999786 7V8V9L37.0137 9V8Z" fill="#262626"/></svg>
+                        <p>Retour</p>
+                    </div>
+                </div>
+                <p>Créez votre compte en quelques secondes.</p>
+            </div>
+            <div class="inputs-container">
+                <div class="twice-input-container">
+                    <div class="input-container">
+                        <label for="lastname">Nom</label>
+                        <input type="text" name="lastname" id="lastname" placeholder="Barber" required>
+                    </div>
+                    <div class="input-container">
+                        <label for="firstname">Prénom</label>
+                        <input type="text" name="firstname" id="firstname" placeholder="Barber" required>
+                    </div>
+                </div>
+                <div class="input-container">
+                    <label for="register-email">Email</label>
+                    <input type="email" name="register-email" id="register-email" placeholder="nom@exemple.com" required>
+                </div>
+                <div class="input-container">
+                    <div class="title-container">
+                        <label for="phone">Télephone</label>
+                    </div>
+                    <input type="tel" name="phone" id="phone" placeholder="0612234567" required>
+                </div>
+                <div class="input-container postal_code">
+                    <div class="title-container">
+                        <label for="postal_code">Code postal</label>
+                        <span class="not-required">(facultatif)</span>
+                    </div>
+                    <div class="name-container">
+                        <span class="selected-city"></span>
+                        <input type="text" name="postal_code" id="postal_code" placeholder="75001">
+                        <!-- input caché qui sera envoyé au backend -->
+                        <input type="hidden" name="city" id="city">
+                    </div>
+                    <div class="city-container"></div>
+                </div>
+                <div class="input-container">
+                    <div class="title-container">
+                        <label for="birthday">Date de naissance</label>
+                        <span class="not-required">(facultatif)</span>
+                    </div>
+                    <input type="date" name="birthday" id="birthday">
+                </div>
+                <div class="input-container">
+                    <label for="register-password">Mot de passe</label>
+                    <input type="password" name="register-password" id="register-password" placeholder="••••••••••••" required>
+                    <span class="password-toggle" onclick="togglePassword('register-password')"></span>
+                </div>
+                <div class="input-container">
+                    <label for="confirm-register-password">Confirmer le mot de passe</label>
+                    <input type="password" name="confirm-register-password" id="confirm-register-password" placeholder="••••••••••••" required>
+                    <span class="password-toggle" onclick="togglePassword('confirm-register-password')"></span>
+                </div>
+            </div>
+            <div class="accept-terms-container">
+                <input type="checkbox" name="accept-terms" id="accept-terms" required>
+                <label for="accept-terms">
+                    J'accepte les 
+                    <a href="/terms" target="_blank" rel="noopener noreferrer">
+                    mentions légales & conditions.
+                    </a>
+                </label>
+            </div>
+
+            <p class="error-message" id="register-error"></p>
+
+            <button type="submit">S'inscrire</button>
+            <p class="switch">Déjà un compte ? <span>Connectez-vous</span></p>
+        </form>
+
+        <form id="forgot-form" method="post">
+            <div class="form-header">
+                <div class="title">
+                    <h1>Mot de passe oublié</h1>
+                    <div class="back-btn">
+                        <svg width="38" height="16" viewBox="0 0 38 16" fill="none"><path d="M0.29268 7.29289C-0.0978447 7.68342 -0.0978447 8.31658 0.29268 8.70711L6.65664 15.0711C7.04716 15.4616 7.68033 15.4616 8.07085 15.0711C8.46138 14.6805 8.46138 14.0474 8.07085 13.6569L2.414 8L8.07085 2.34315C8.46138 1.95262 8.46138 1.31946 8.07085 0.928932C7.68033 0.538408 7.04716 0.538408 6.65664 0.928932L0.29268 7.29289ZM37.0137 8V7L0.999786 7V8V9L37.0137 9V8Z" fill="black"/></svg>
+                        <p>Retour</p>
+                    </div>
+                </div>
+                <p>Entrez votre e-mail pour recevoir le lien de réinitialisation.</p>
+            </div>
+            <div class="inputs-container">
+                <div class="input-container">
+                    <label for="forgot-email">Email</label>
+                    <input type="email" name="forgot-email" id="forgot-email" placeholder="nom@exemple.com">
+                </div>
+            </div>
+
+            <p class="error-message" id="forgot-error"></p>
+            <p class="success-message" id="forgot-success"></p>
+
+            <button type="submit">Rénitialiser</button>
+        </form>
+
+        <form id="reset-form" method="post" style="display: none;">
+            <div class="form-header">
+                <div class="title">
+                    <h1>Réinitialiser le mot de passe</h1>
+                    <div class="back-btn">
+                        <svg width="38" height="16" viewBox="0 0 38 16" fill="none">
+                            <path d="M0.29268 7.29289C-0.0978447 7.68342 -0.0978447 8.31658 0.29268 8.70711L6.65664 15.0711C7.04716 15.4616 7.68033 15.4616 8.07085 15.0711C8.46138 14.6805 8.46138 14.0474 8.07085 13.6569L2.414 8L8.07085 2.34315C8.46138 1.95262 8.46138 1.31946 8.07085 0.928932C7.68033 0.538408 7.04716 0.538408 6.65664 0.928932L0.29268 7.29289ZM37.0137 8V7L0.999786 7V8V9L37.0137 9V8Z" fill="black"/>
+                        </svg>
+                        <p>Retour</p>
+                    </div>
+                </div>
+                <p>Entrez votre nouveau mot de passe.</p>
+            </div>
+            <div class="inputs-container">
+                <div class="input-container">
+                    <label for="reset-password">Nouveau mot de passe</label>
+                    <input type="password" name="reset-password" id="reset-password" placeholder="••••••••••••" required>
+                    <span class="password-toggle" onclick="togglePassword('reset-password')"></span>
+                </div>
+                <div class="input-container">
+                    <label for="confirm-reset-password">Confirmer le mot de passe</label>
+                    <input type="password" name="confirm-reset-password" id="confirm-reset-password" placeholder="••••••••••••" required>
+                    <span class="password-toggle" onclick="togglePassword('confirm-reset-password')"></span>
+                </div>
+            </div>
+
+            <p class="error-message" id="reset-error"></p>
+
+            <button type="submit">Rénitialisé</button>
+        </form>
+
+        <form id="reservation-form" method="post">
+            <div class="header">
+                <div class="title">
+                    <h1>Réservation</h1>
+                    <div class="back-btn">
+                        <svg width="38" height="16" viewBox="0 0 38 16" fill="none"><path d="M0.29268 7.29289C-0.0978447 7.68342 -0.0978447 8.31658 0.29268 8.70711L6.65664 15.0711C7.04716 15.4616 7.68033 15.4616 8.07085 15.0711C8.46138 14.6805 8.46138 14.0474 8.07085 13.6569L2.414 8L8.07085 2.34315C8.46138 1.95262 8.46138 1.31946 8.07085 0.928932C7.68033 0.538408 7.04716 0.538408 6.65664 0.928932L0.29268 7.29289ZM37.0137 8V7L0.999786 7V8V9L37.0137 9V8Z" fill="black"/></svg>
+                        <p>Retour</p>
+                    </div>
+                </div>
+                <p class="description">Choisissez le service qui vous convient.</p>
+            </div>
+            
+            <div class="step-view-container">
+                <div class="circle active">1<span>Services</span></div>
+                <div class="line"></div>
+                <div class="circle">2<span>Coupes</span></div>
+                <div class="line"></div>
+                <div class="circle">3<span>Suppléments</span></div>
+                <div class="line"></div>
+                <div class="circle">4<span>Détails</span></div>
+                <div class="line"></div>
+                <div class="circle">5<span>Réserver</span></div>
+            </div>
+
+            <div class="body-container">
+                <div class="introduction-container"></div>
+
+                <div class="step-1-container" style="display:none;"></div>
+                <div class="step-2-container" style="display:none;"></div>
+                <div class="step-3-container" style="display:none;"></div>
+
+                <div class="step-4-container" style="display:none;"></div>
+
+                <div class="step-5-container" style="display:none;">
+                    <div class="calendar-container">
+                        <div class="calendar">
+                            <div class="calendar-header">
+                                <span class="arrow">&lt;</span>
+                                <span>Janvier</span>
+                                <span class="arrow">&gt;</span>
+                            </div>
+                            <div class="calendar-days"></div>
+                        </div>
+
+                        <div class="slots-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <button type="button" class="right">Réserver dès maintenant</button>
+            </div>
+        </form>
+    </section>
+
+    <div class="arrow-top">
+        <svg width="30" height="40" viewBox="0 0 30 40" fill="none"><path d="M13 37.8038C13 38.9084 13.8954 39.8038 15 39.8038C16.1046 39.8038 17 38.9084 17 37.8038H15H13ZM16.4142 0.58579C15.6332 -0.195258 14.3668 -0.195258 13.5858 0.58579L0.857864 13.3137C0.0768158 14.0948 0.0768158 15.3611 0.857864 16.1421C1.63891 16.9232 2.90524 16.9232 3.68629 16.1421L15 4.82843L26.3137 16.1421C27.0948 16.9232 28.3611 16.9232 29.1421 16.1421C29.9232 15.3611 29.9232 14.0948 29.1421 13.3137L16.4142 0.58579ZM15 37.8038H17L17 2H15H13L13 37.8038H15Z" fill="#603AC4"/></svg>
+    </div>
+
+    <div id="loader">
+        <span>Chargement...</span>
+    </div>
+
+    <script type="module" src="./javascripts/index/main.js"></script>
+    <script type="module" src="./javascripts/reservation/main.js"></script>
+
+    <script type="application/ld+json">
+        {
+        "@context": "https://schema.org",
+        "@type": "Barbershop",
+        "name": "Oihan Barber",
+        "image": "https://www.oihanbarber.fr/assets/logo_white.png",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "7 Avenue Charles Floquet",
+            "addressLocality": "Biarritz",
+            "postalCode": "64200",
+            "addressCountry": "FR"
+        },
+        "telephone": "+336164845",
+        "priceRange": "€€",
+        "openingHours": "Mo-Sa 09:00-19:00",
+        "url": "https://www.oihanbarber.fr",
+        "sameAs": [
+            "https://www.instagram.com/oihanbarber",
+            "https://www.facebook.com/oihanbarber",
+            "https://www.tiktok.com/@oihanbarber"
+        ]
+        }
+    </script>
+
+</body>
+</html>

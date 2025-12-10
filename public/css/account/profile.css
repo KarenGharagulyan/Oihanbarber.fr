@@ -1,0 +1,190 @@
+section.profil {
+    display: flex;
+    gap: 20px;
+}
+
+section.profil .left-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 50%;
+    height: 100%;
+}
+
+section.profil .form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 20px;
+    border-radius: 15px;
+    background-color: var(--nav-bg);
+    border: var(--secondary-hover) 1px solid;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+section.profil .form-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px var(--secondary-hover);
+    background-color: var(--surface-color);
+}
+
+section.profil .form-container label {
+    text-transform: uppercase;
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+section.profil .form-container .input-container {
+    display: flex;
+    gap: 15px;
+}
+
+section.profil .form-container .input-container input, section.profil .left-content .form-container .dual-input-container input, section.profil .right-content input {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--text-main);
+    background-color: var(--hover-color);
+    border: var(--secondary-hover) 1px solid;
+    outline: none;
+}
+
+section.profil .form-container input,
+section.profil .left-content .form-container .dual-input-container input,
+section.profil .right-content input {
+    transition: box-shadow 0.2s ease;
+}
+
+section.profil .form-container input:hover,
+section.profil .left-content .form-container .dual-input-container input:hover,
+section.profil .right-content input:hover {
+    box-shadow: 0 0 8px var(--secondary-hover);
+}
+
+
+section.profil .form-container button {
+    padding: 15px 25px;
+    border-radius: 10px;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--primary-color);
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+section.profil .form-container button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+}
+
+section.profil .form-container .city {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background-color: var(--hover-color);
+    border: var(--secondary-hover) 1px solid;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+section.profil .form-container .dual-input-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+section.profil .form-container .dual-input-container .dual-input-content{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+section.profil .form-container button:first-of-type {
+    width: fit-content;
+    align-self: end;
+}
+
+section.profil .right-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 50%;
+    height: 100%;
+}
+
+section.profil .right-content h5 {
+    color: var(--primary-color);
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+section.profil .right-content .form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+section.profil .right-content .form-container button:last-of-type {
+    width: 100%;
+}
+
+section.profil .right-content .delete-account-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #dc2626;
+    background-color: #dc26260f;
+    border: #dc2626 1px solid;
+    cursor: pointer;
+}
+
+section.profil .right-content .delete-account-btn {
+    transition: box-shadow 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+}
+
+section.profil .right-content .delete-account-btn:hover {
+    background-color: #dc26261a;
+    box-shadow: 0 4px 15px #dc262640;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 915px) {
+    section.profil {
+        padding-bottom: 25px;
+        flex-direction: column;
+        height: auto;
+    }
+
+    section.profil .left-content, section.profil .right-content {
+        width: 100%;
+    }
+
+    .dual-input-container {
+        flex-direction: column;
+    }
+
+    section.profil .form-container button:first-of-type {
+        width: 100%;
+    }
+
+    .input-container {
+        flex-direction: column;
+    }
+}

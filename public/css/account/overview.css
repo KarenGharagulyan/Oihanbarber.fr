@@ -1,0 +1,450 @@
+/* =========================================
+   GLOBAL & SCROLLBAR
+   ========================================= */
+section.overview {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 30px;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* Scrollbar fine pour la section principale */
+section.overview::-webkit-scrollbar { width: 6px; }
+section.overview::-webkit-scrollbar-thumb { 
+    background-color: var(--border-color); 
+    border-radius: 10px; 
+}
+
+/* =========================================
+   HEADER & FILTRES
+   ========================================= */
+.overview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+/* --- Bloc Filtres (Jour/Semaine/Mois...) --- */
+.header-left {
+    display: flex;
+    align-items: center;
+    min-width: 0; /* Empêche l'overflow flex */
+}
+
+.time-filters {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-color);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+}
+.time-filters::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+.filter-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover { 
+    color: var(--primary-color); 
+    background-color: var(--hover-color); 
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(96, 58, 196, 0.2);
+}
+
+/* --- Sélecteur de Date & Flèches --- */
+.date-range-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-color);
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.date-range-selector .input-group {
+    display: flex;
+    align-items: center;
+}
+
+.date-range-selector input[type="date"] {
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 2px;
+    outline: none;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.date-range-selector input[type="date"]:hover {
+    background-color: var(--hover-color);
+    color: var(--primary-color);
+}
+
+.separator {
+    color: var(--text-light);
+    font-size: 0.8rem;
+    padding: 0 2px;
+}
+
+/* NOUVEAU : Flèches de navigation (< >) */
+.btn-arrow {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 8px;
+    padding-left: 8px;
+    border-left: 1px solid var(--border-color); /* Séparateur visuel */
+}
+
+.nav-arrow-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav-arrow-btn:hover:not(:disabled) {
+    background: var(--hover-color);
+    color: var(--primary-color);
+}
+
+.nav-arrow-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.refresh-btn {
+    /* (Optionnel si vous avez gardé le bouton refresh, sinon peut être supprimé) */
+    display: none; 
+}
+
+/* =========================================
+   KPI CARDS (CHIFFRES CLÉS)
+   ========================================= */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease;
+}
+.stat-card:hover { 
+    transform: translateY(-2px); 
+    border-color: var(--primary-color); 
+}
+
+.icon-box {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.icon-box.primary { background: var(--hover-color); color: var(--primary-color); }
+.icon-box.info { background: rgba(24, 144, 255, 0.1); color: var(--info); }
+.icon-box.purple { background: rgba(114, 46, 209, 0.1); color: #722ed1; }
+.icon-box.success { background: rgba(82, 196, 26, 0.1); color: var(--success); }
+
+.stat-content { display: flex; flex-direction: column; min-width: 0; }
+.stat-content h3 { font-size: 0.8rem; color: var(--text-light); font-weight: 500; margin-bottom: 2px; white-space: nowrap;}
+.stat-content .value { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
+.stat-content .trend { font-size: 0.75rem; font-weight: 600; }
+.stat-content .sub-text { font-size: 0.7rem; color: var(--text-light); font-style: italic; }
+
+.trend.positive { color: var(--success); }
+.trend.neutral { color: var(--text-light); }
+.trend.negative { color: var(--danger); }
+
+/* =========================================
+   DASHBOARD LAYOUT
+   ========================================= */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2/3 Graphiques, 1/3 Listes */
+    gap: 20px;
+    align-items: start;
+}
+
+.charts-column, .list-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.chart-container {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+.chart-header { 
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; 
+}
+.chart-header h3 { 
+    font-size: 0.95rem; color: var(--primary-color); font-weight: 600; margin: 0; 
+}
+.badge-group { 
+    font-size: 0.75rem; background: var(--hover-color); color: var(--primary-color); 
+    padding: 4px 8px; border-radius: 6px; 
+}
+
+/* Grille pour les petits graphiques */
+.mini-charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Dimensions Canvas */
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    min-height: 200px;
+}
+.main-wrapper { height: 300px; }
+
+/* =========================================
+   LISTES (RESERVATIONS & USERS)
+   ========================================= */
+.list-container {
+    height: 380px; 
+    min-height: 380px;
+}
+
+.list-scroll-area {
+    flex: 1;
+    overflow-y: hidden; 
+    margin-bottom: 10px;
+    padding-right: 5px;
+    position: relative;
+    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    transition: all 0.3s ease;
+}
+.list-scroll-area.expanded {
+    overflow-y: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+}
+.list-scroll-area::-webkit-scrollbar { width: 4px; }
+.list-scroll-area::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+
+.custom-list {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 10px;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--surface-color);
+    border: 1px solid transparent;
+    transition: background 0.2s;
+}
+.list-item:hover { 
+    background: var(--hover-color); 
+    border-color: var(--primary-color); 
+}
+
+.item-icon {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--bg-color); color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+}
+
+.item-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+
+.item-primary { 
+    font-size: 0.8rem; font-weight: 600; color: var(--text-main); 
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
+}
+.item-secondary { 
+    font-size: 0.7rem; color: var(--text-light); font-style: italic; 
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
+}
+
+/* NOUVEAU : Méta-données (Date de création) */
+.item-meta {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.8;
+}
+
+/* NOUVEAU : Bouton "Voir" dans la liste */
+.btn-item-details {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    cursor: pointer;
+    margin-left: 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+.btn-item-details:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.see-more-btn {
+    width: 100%;
+    padding: 10px 0;
+    margin-top: auto;
+    background: transparent;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.see-more-btn:hover { background: var(--hover-color); border-color: var(--primary-color); font-weight: 600; }
+
+/* =========================================
+   DÉMOGRAPHIE
+   ========================================= */
+.demographics-container {
+    justify-content: center;
+    min-height: 250px;
+}
+.demographics-content { display: flex; flex-direction: column; gap: 15px; }
+
+.avg-age-display {
+    display: flex; align-items: baseline; gap: 8px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border-color);
+}
+.age-number { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); line-height: 1; }
+.age-label { font-size: 0.85rem; color: var(--text-light); font-weight: 500; }
+
+.age-distribution { display: flex; flex-direction: column; gap: 10px; }
+.age-row { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--text-light); }
+.age-row-label { width: 50px; font-weight: 500; white-space: nowrap; }
+.age-bar-bg {
+    flex: 1; height: 8px; background: var(--surface-color);
+    border-radius: 4px; overflow: hidden;
+}
+.age-bar-fill {
+    height: 100%; background: var(--primary-color);
+    border-radius: 4px; width: 0; transition: width 1s ease-out;
+}
+.age-row-percent { width: 35px; text-align: right; font-weight: 600; color: var(--text-main); }
+
+/* =========================================
+   RESPONSIVE (MEDIA QUERIES)
+   ========================================= */
+
+/* 1. Laptop & Tablette Paysage (max 1180px) */
+@media (max-width: 1180px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* 1 colonne unique */
+    }
+    .mini-charts-row {
+        grid-template-columns: 1fr 1fr; /* On garde 2 colonnes pour les petits charts */
+    }
+    .list-container { width: 100%; }
+}
+
+/* 2. Tablette Portrait & Gros Mobile (max 900px) */
+@media (max-width: 900px) {
+    .overview-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .date-range-selector {
+        width: 100%;
+        margin-top: 10px;
+        justify-content: space-between; /* Écarte les inputs des flèches */
+    }
+    
+    .mini-charts-row {
+        grid-template-columns: 1fr; /* Empilement vertical */
+    }
+    
+    .canvas-wrapper { height: 220px; min-height: 220px; }
+    .main-wrapper { height: 260px; }
+    
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* 3. Petit Mobile (max 480px) */
+@media (max-width: 480px) {
+    .kpi-grid { grid-template-columns: 1fr; } /* 1 KPI par ligne */
+    
+    .filter-btn { padding: 6px 10px; font-size: 0.75rem; }
+    
+    .list-container { height: 350px; min-height: 350px; }
+    
+    .date-range-selector input[type="date"] { 
+        font-size: 0.8rem; padding: 6px 0; width: 90px;
+    }
+}

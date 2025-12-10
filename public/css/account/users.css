@@ -1,0 +1,332 @@
+/* =========================================
+   LAYOUT GLOBAL
+   ========================================= */
+section.users {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden; /* Empêche le scroll global */
+    padding: 0 30px 20px 30px;
+    gap: 20px;
+    position: relative;
+}
+
+/* =========================================
+   HEADER FIXE
+   ========================================= */
+.users-fixed-top {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 10px;
+    background: var(--surface-color);
+    z-index: 20;
+}
+
+.users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.users-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+.users-header p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.kpi-display {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 12px;
+    text-align: right;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.kpi-display span {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.kpi-display small {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Barre d'outils */
+.toolbar-container {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.search-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-color);
+    border: 1px solid var(--secondary-hover);
+    padding: 12px 20px;
+    border-radius: 99px;
+    flex: 1;
+    max-width: 450px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.search-group:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px var(--secondary-hover);
+}
+
+.search-group svg { color: var(--primary-color); opacity: 0.7; }
+
+.search-group input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    outline: none;
+    font-weight: 500;
+}
+
+.icon-action-btn {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-light);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+.icon-action-btn:hover {
+    background: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+/* =========================================
+   TABLEAU FLOTTANT (SCROLLABLE)
+   ========================================= */
+.table-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+    padding-bottom: 20px;
+    /* Petit effet de fondu en bas */
+    mask-image: linear-gradient(to bottom, black 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 95%, transparent 100%);
+}
+
+.table-wrapper::-webkit-scrollbar { width: 5px; }
+.table-wrapper::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+
+.modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Espace entre les lignes */
+}
+
+/* En-tête Sticky */
+.modern-table thead th {
+    position: sticky;
+    top: 0;
+    background-color: var(--surface-color);
+    z-index: 10;
+    padding: 0 20px 10px 20px;
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    font-weight: 600;
+}
+.modern-table thead th.center-text { text-align: center; }
+
+/* Lignes (Cards Desktop) */
+.modern-table tbody tr {
+    background-color: var(--bg-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.modern-table tbody tr:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(96, 58, 196, 0.1);
+    z-index: 1;
+    position: relative;
+}
+
+.modern-table td {
+    padding: 18px 20px;
+    vertical-align: middle;
+    color: var(--text-main);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Bords arrondis sur les lignes */
+.modern-table td:first-child {
+    border-left: 1px solid var(--border-color);
+    border-top-left-radius: 16px;
+    border-bottom-left-radius: 16px;
+}
+.modern-table td:last-child {
+    border-right: 1px solid var(--border-color);
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+
+/* =========================================
+   CONTENU DES CELLULES
+   ========================================= */
+.user-identity { display: flex; align-items: center; gap: 15px; }
+
+.avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--hover-color);
+    color: var(--primary-color);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    font-style: italic;
+    border: 2px solid var(--bg-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    flex-shrink: 0;
+}
+
+.info-stack { display: flex; flex-direction: column; justify-content: center; }
+.u-name { font-weight: 600; font-size: 0.95rem; color: var(--text-main); }
+.u-sub { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+
+.chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.8rem; color: var(--text-light);
+    background: var(--surface-color);
+    padding: 4px 10px; border-radius: 6px;
+    margin-bottom: 4px; width: fit-content;
+}
+
+.loyalty-badge {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4px 12px; border-radius: 10px; min-width: 50px;
+    background: var(--surface-color);
+}
+.loyalty-badge.active { background: var(--hover-color); border: 1px solid var(--nav-border); }
+.loyalty-badge .count { font-weight: 800; font-size: 1.1rem; color: var(--primary-color); line-height: 1; }
+.loyalty-badge .label { font-size: 0.6rem; text-transform: uppercase; color: var(--text-light); }
+
+.btn-dots {
+    width: 34px; height: 34px;
+    border-radius: 50%; border: none; background: transparent;
+    color: var(--text-light); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.2s;
+}
+.btn-dots:hover { background: var(--surface-color); color: var(--primary-color); }
+
+/* Load More & States */
+.load-more-btn {
+    width: 100%; padding: 14px;
+    background: var(--bg-color); border: 1px dashed var(--border-color);
+    border-radius: 14px; color: var(--primary-color);
+    font-weight: 600; cursor: pointer; margin-top: 10px;
+    transition: 0.2s;
+}
+.load-more-btn:hover { background: var(--hover-color); border-color: var(--primary-color); }
+
+.state-message {
+    padding: 50px; text-align: center; color: var(--text-light); font-style: italic;
+    display: flex; flex-direction: column; align-items: center; gap: 15px;
+}
+.spinner, .mini-loader {
+    width: 20px; height: 20px;
+    border: 2px solid var(--nav-border); border-top-color: var(--primary-color);
+    border-radius: 50%; animation: spin 0.8s infinite linear;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Context Menu */
+.context-menu {
+    position: absolute; z-index: 100;
+    background: var(--bg-color); border: 1px solid var(--border-color);
+    border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    min-width: 160px; padding: 5px;
+}
+.context-menu li {
+    padding: 10px 15px; font-size: 0.85rem; display: flex; align-items: center; gap: 10px;
+    cursor: pointer; border-radius: 6px; color: var(--text-main);
+}
+.context-menu li:hover { background: var(--hover-color); color: var(--primary-color); }
+.context-menu li.danger:hover { background: #fff1f0; color: #ff4d4f; }
+
+/* =========================================
+   RESPONSIVE MOBILE (< 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    section.users { padding: 0 15px 15px 15px; gap: 15px; }
+    
+    /* Header Stacké */
+    .users-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .kpi-display { align-self: flex-start; padding: 4px 12px; display: flex; align-items: baseline; gap: 8px; }
+    .kpi-display span { font-size: 1.1rem; }
+    
+    .toolbar-container { width: 100%; }
+    .search-group { max-width: 100%; }
+
+    /* Transformation Tableau -> Cartes */
+    .modern-table, .modern-table tbody, .modern-table tr, .modern-table td {
+        display: block; width: 100%;
+    }
+    .modern-table thead { display: none; }
+
+    .modern-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto; /* Colonne info | Colonne Badge */
+        grid-template-rows: auto auto auto;
+        gap: 12px;
+        background: var(--bg-color);
+        margin-bottom: 15px; padding: 16px;
+        border-radius: 16px; border: 1px solid var(--border-color);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .modern-table tbody tr:hover { transform: none; }
+
+    .modern-table td { padding: 0; border: none !important; border-radius: 0 !important; }
+
+    /* Placement Grille Mobile */
+    /* 1. Identité (Haut Gauche) */
+    .modern-table td:nth-child(1) { grid-column: 1 / 2; grid-row: 1 / 2; }
+    
+    /* 2. Badge Fidélité (Haut Droite) */
+    .modern-table td:nth-child(3) { grid-column: 2 / 3; grid-row: 1 / 2; justify-self: end; }
+    
+    /* 3. Infos Contact (Milieu - Pleine largeur) */
+    .modern-table td:nth-child(2) { grid-column: 1 / 3; grid-row: 2 / 3; }
+    .modern-table td:nth-child(2) .info-stack { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+
+    /* 4. Date (Bas Gauche) */
+    .modern-table td:nth-child(4) { grid-column: 1 / 2; grid-row: 3 / 4; align-self: end; opacity: 0.8; font-size: 0.8rem; }
+    .modern-table td:nth-child(4)::before { content: "Vu le : "; font-size: 0.75rem; opacity: 0.6; }
+
+    /* 5. Bouton Actions (Bas Droite) */
+    .modern-table td:nth-child(5) { grid-column: 2 / 3; grid-row: 3 / 4; justify-self: end; align-self: end; }
+}
