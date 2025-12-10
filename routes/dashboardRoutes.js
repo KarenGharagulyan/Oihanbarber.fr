@@ -3,6 +3,8 @@ const router = express.Router();
 const { executeQuery } = require('../utils/dbconnect');
 const isAdmin = require('../utils/isAdmin');
 const authentificateToken = require('../utils/authentificateToken');
+const { sendTwoWeekReminders } = require('../utils/scheduledJobs');
+const { getLoyaltyStatus, awardPoints, redeemReward, getLoyaltyHistory, processCompletedReservation } = require('../utils/loyaltySystem');
 
 router.get("/account", authentificateToken, (req, res) => {
     res.render("dashboard", { isAdmin: req.user && req.user.is_admin === 1 });
@@ -87,6 +89,7 @@ router.get('/api/reservations-day', isAdmin, async (req, res) => {
                 r.id, r.user_id, r.service, r.coupe_service, r.barbe_service, r.design_service,
                 r.suplement_lastmeet, r.suplement_barbe, r.suplement_design, r.suplement_rasage,
                 r.details_coupe_degrade_level, r.details_coupe_hair_color, r.details_coupe_épaisseur,
+                r.details_barbe_type, r.details_barbe_trous,
                 r.meet_date,
                 TIME_FORMAT(r.meet_hour, '%H:%i') AS meet_hour,
                 r.total_minutes, r.total_price, r.is_canceled, r.created_at,
@@ -133,6 +136,8 @@ router.get('/api/reservations-day', isAdmin, async (req, res) => {
                     details_coupe_degrade_level: row.details_coupe_degrade_level,
                     details_coupe_hair_color: row.details_coupe_hair_color,
                     details_coupe_épaisseur: row.details_coupe_épaisseur,
+                    details_barbe_type: row.details_barbe_type,
+                    details_barbe_trous: row.details_barbe_trous,
                     is_canceled: row.is_canceled,
                     user_created_at: row.user_created_at,
                     reservation_created_at: row.created_at,
@@ -852,6 +857,131 @@ router.get('/api/dashboard/stats', isAdmin, async (req, res) => {
     } catch (error) {
         console.error("Erreur Dashboard:", error);
         res.status(500).json({ error: "Erreur serveur" });
+    }
+});
+
+router.post('/api/cron/send-reminders', async (req, res) => {
+    const cronSecret = req.headers['x-cron-secret'];
+    
+    if (cronSecret !== process.env.CRON_SECRET) {
+        return res.status(401).json({ error: 'Non autorisé' });
+    }
+
+    try {
+        const results = await sendTwoWeekReminders();
+        res.json({
+            success: true,
+            message: `Rappels envoyés: ${results.sent}/${results.total}`,
+            details: results
+        });
+    } catch (error) {
+        console.error('Erreur envoi rappels:', error);
+        res.status(500).json({ error: 'Erreur serveur', details: error.message });
+    }
+});
+
+router.get('/api/loyalty/status', authentificateToken, async (req, res) => {
+    try {
+        if (!req.user?.id) return res.status(401).json({ message: 'Non authentifié.' });
+        
+        const status = await getLoyaltyStatus(req.user.id);
+        if (!status) {
+            return res.status(404).json({ message: 'Utilisateur introuvable.' });
+        }
+        
+        res.json(status);
+    } catch (error) {
+        console.error('Erreur statut fidélité:', error);
+        res.status(500).json({ error: 'Erreur serveur' });
+    }
+});
+
+router.get('/api/loyalty/history', authentificateToken, async (req, res) => {
+    try {
+        if (!req.user?.id) return res.status(401).json({ message: 'Non authentifié.' });
+        
+        const limit = parseInt(req.query.limit) || 20;
+        const history = await getLoyaltyHistory(req.user.id, limit);
+        
+        res.json(history);
+    } catch (error) {
+        console.error('Erreur historique fidélité:', error);
+        res.status(500).json({ error: 'Erreur serveur' });
+    }
+});
+
+router.post('/api/loyalty/redeem', authentificateToken, async (req, res) => {
+    try {
+        if (!req.user?.id) return res.status(401).json({ message: 'Non authentifié.' });
+        
+        const result = await redeemReward(req.user.id);
+        
+        if (!result.success) {
+            return res.status(400).json({ error: result.message });
+        }
+        
+        res.json(result);
+    } catch (error) {
+        console.error('Erreur utilisation récompense:', error);
+        res.status(500).json({ error: 'Erreur serveur' });
+    }
+});
+
+router.post('/api/loyalty/award/:reservationId', authentificateToken, isAdmin, async (req, res) => {
+    try {
+        const { reservationId } = req.params;
+        
+        const result = await processCompletedReservation(reservationId);
+        
+        if (!result.success) {
+            return res.status(400).json({ error: result.message });
+        }
+        
+        res.json(result);
+    } catch (error) {
+        console.error('Erreur attribution points:', error);
+        res.status(500).json({ error: 'Erreur serveur' });
+    }
+});
+
+router.post('/api/loyalty/admin/adjust', authentificateToken, isAdmin, async (req, res) => {
+    try {
+        const { userId, points, reason } = req.body;
+        
+        if (!userId || points === undefined) {
+            return res.status(400).json({ error: 'userId et points requis.' });
+        }
+        
+        const result = await awardPoints(userId, parseInt(points), reason || 'admin_adjustment');
+        
+        if (!result.success) {
+            return res.status(400).json({ error: result.message });
+        }
+        
+        res.json(result);
+    } catch (error) {
+        console.error('Erreur ajustement points:', error);
+        res.status(500).json({ error: 'Erreur serveur' });
+    }
+});
+
+router.get('/api/loyalty/admin/user/:userId', authentificateToken, isAdmin, async (req, res) => {
+    try {
+        const { userId } = req.params;
+        
+        const [status, history] = await Promise.all([
+            getLoyaltyStatus(userId),
+            getLoyaltyHistory(userId, 50)
+        ]);
+        
+        if (!status) {
+            return res.status(404).json({ message: 'Utilisateur introuvable.' });
+        }
+        
+        res.json({ status, history });
+    } catch (error) {
+        console.error('Erreur fidélité admin:', error);
+        res.status(500).json({ error: 'Erreur serveur' });
     }
 });
 

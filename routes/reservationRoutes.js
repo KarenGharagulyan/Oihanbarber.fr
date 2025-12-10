@@ -3,6 +3,7 @@ const router = express.Router();
 const { executeQuery } = require('../utils/dbconnect');
 const authentificateToken = require('../utils/authentificateToken');
 const crypto = require('crypto');
+const { rateLimitMiddleware, checkReservationCooldown, checkDuplicateReservation, checkUserHasUpcomingReservation } = require('../utils/rateLimiter');
 
 const generateId = () => crypto.randomBytes(4).toString('hex');
 
@@ -59,6 +60,38 @@ const utils = {
     }
 
     return { totalTime, totalPrice, userAdjustment };
+  },
+
+  checkLastVisit: async (userId) => {
+    if (!userId) return { requiresCatchup: false };
+    
+    const twoMonthsAgo = new Date();
+    twoMonthsAgo.setMonth(twoMonthsAgo.getMonth() - 2);
+    const twoMonthsAgoStr = twoMonthsAgo.toISOString().split('T')[0];
+    
+    const query = `
+      SELECT meet_date, meet_hour 
+      FROM reservations 
+      WHERE user_id = ? 
+        AND is_canceled = 0 
+        AND CONCAT(meet_date, ' ', meet_hour) < NOW()
+      ORDER BY meet_date DESC, meet_hour DESC 
+      LIMIT 1`;
+    
+    const [lastVisit] = await executeQuery(query, [userId]);
+    
+    if (!lastVisit) {
+      return { requiresCatchup: false, isFirstVisit: true };
+    }
+    
+    const lastVisitDate = new Date(lastVisit.meet_date);
+    const requiresCatchup = lastVisitDate < twoMonthsAgo;
+    
+    return { 
+      requiresCatchup, 
+      lastVisitDate: lastVisit.meet_date,
+      daysSinceLastVisit: Math.floor((new Date() - lastVisitDate) / (1000 * 60 * 60 * 24))
+    };
   },
 
   checkAvailability: async (date, time, duration) => {
@@ -275,7 +308,19 @@ router.get('/reservations-api/blocked-periods', async (req, res) => {
   }
 });
 
-router.post('/reservations-api', authentificateToken, async (req, res) => {
+router.get('/reservations-api/check-last-visit', authentificateToken, async (req, res) => {
+  try {
+    if (!req.user?.id) return res.status(401).json({ message: 'Non authentifié.' });
+    
+    const result = await utils.checkLastVisit(req.user.id);
+    res.json(result);
+  } catch (error) {
+    console.error('Check last visit error:', error);
+    res.status(500).json({ message: 'Erreur serveur.' });
+  }
+});
+
+router.post('/reservations-api', authentificateToken, rateLimitMiddleware, async (req, res) => {
   const { service1, service2, meet_date, meet_hour, user_id_for_admin, ...opts } = req.body;
 
   // 1. Validation des champs requis
@@ -294,6 +339,51 @@ router.post('/reservations-api', authentificateToken, async (req, res) => {
     const targetId = (currentUser.is_admin && user_id_for_admin) ? user_id_for_admin : req.user.id;
     const [targetUser] = await executeQuery('SELECT id, first_name, last_name, email FROM users WHERE id = ?', [targetId]);
     if (!targetUser) return res.status(404).json({ message: 'Client introuvable.' });
+
+    // 3.1 Vérification anti-spam: cooldown entre réservations (sauf admin)
+    if (!currentUser.is_admin) {
+      const cooldownCheck = await checkReservationCooldown(targetId);
+      if (!cooldownCheck.allowed) {
+        return res.status(429).json({
+          error: 'Cooldown actif',
+          message: cooldownCheck.message,
+          remainingSeconds: cooldownCheck.remainingSeconds
+        });
+      }
+    }
+
+    // 3.2 Vérification doublon: même date/heure
+    const duplicateCheck = await checkDuplicateReservation(targetId, meet_date, meet_hour);
+    if (duplicateCheck.isDuplicate) {
+      return res.status(409).json({
+        error: 'Réservation en doublon',
+        message: duplicateCheck.message,
+        existingReservationId: duplicateCheck.existingReservationId
+      });
+    }
+
+    // 3.3 Vérification: une seule réservation à venir par utilisateur (sauf admin)
+    if (!currentUser.is_admin) {
+      const upcomingCheck = await checkUserHasUpcomingReservation(targetId);
+      if (upcomingCheck.hasUpcoming) {
+        return res.status(409).json({
+          error: 'Réservation existante',
+          message: upcomingCheck.message,
+          upcomingReservation: upcomingCheck.upcomingReservation
+        });
+      }
+    }
+
+    // 3.5 Vérification si le client doit prendre le supplément rattrapage (+2 mois)
+    const lastVisitCheck = await utils.checkLastVisit(targetId);
+    if (lastVisitCheck.requiresCatchup && String(opts.supplement_lastmeet) !== 'true') {
+      return res.status(400).json({ 
+        error: 'Supplément rattrapage requis',
+        message: 'Votre dernière visite date de plus de 2 mois. Le supplément "Rattrapage ou +2 mois" est obligatoire.',
+        requiresCatchup: true,
+        daysSinceLastVisit: lastVisitCheck.daysSinceLastVisit
+      });
+    }
 
     // 4. Calcul initial (Services + Options + Ajustement temps utilisateur)
     const calc = await utils.calculateTotal({ userId: targetId, service1, service2, ...opts });
@@ -314,8 +404,9 @@ router.post('/reservations-api', authentificateToken, async (req, res) => {
         id, user_id, service, coupe_service, barbe_service, design_service,
         suplement_lastmeet, suplement_barbe, suplement_design, suplement_rasage,
         details_coupe_degrade_level, details_coupe_hair_color, details_coupe_épaisseur,
+        details_barbe_type, details_barbe_trous,
         meet_date, meet_hour, total_minutes, total_price, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())`,
       [
         id, targetId, service1.toLowerCase(),
         service1 === 'Coupes' ? service2 : null,
@@ -326,6 +417,8 @@ router.post('/reservations-api', authentificateToken, async (req, res) => {
         opts.supplement_design_type || null,
         String(opts.supplement_rasage_pres) === 'true' ? 1 : 0,
         opts.degrade_level, opts.hair_color, opts.hair_density,
+        opts.beard_type || null,
+        opts.beard_has_gaps !== undefined ? (opts.beard_has_gaps ? 1 : 0) : null,
         meet_date, meet_hour, calc.totalTime, calc.totalPrice
       ]
     );
@@ -342,6 +435,183 @@ router.post('/reservations-api', authentificateToken, async (req, res) => {
   } catch (error) {
     console.error('Create reservation error:', error);
     if (error.code === 'ER_DUP_ENTRY') return res.status(409).json({ message: 'Doublon détecté.' });
+    res.status(500).json({ message: 'Erreur serveur.' });
+  }
+});
+
+router.post('/reservations-api/group', authentificateToken, rateLimitMiddleware, async (req, res) => {
+  const { members, meet_date, meet_hour } = req.body;
+
+  if (!members || !Array.isArray(members) || members.length < 2) {
+    return res.status(400).json({ error: 'Minimum 2 personnes pour une réservation de groupe.' });
+  }
+
+  if (members.length > 5) {
+    return res.status(400).json({ error: 'Maximum 5 personnes par réservation de groupe.' });
+  }
+
+  if (!meet_date || !meet_hour) {
+    return res.status(400).json({ error: 'Date et heure requises.' });
+  }
+
+  try {
+    const [currentUser] = await executeQuery('SELECT id, is_admin, first_name, last_name, email FROM users WHERE id = ?', [req.user.id]);
+    if (!currentUser) return res.status(404).json({ message: 'Utilisateur inconnu.' });
+
+    if (!currentUser.is_admin) {
+      const upcomingCheck = await checkUserHasUpcomingReservation(req.user.id);
+      if (upcomingCheck.hasUpcoming) {
+        return res.status(409).json({
+          error: 'Réservation existante',
+          message: upcomingCheck.message,
+          upcomingReservation: upcomingCheck.upcomingReservation
+        });
+      }
+    }
+
+    const groupId = generateId();
+    let totalGroupTime = 0;
+    let totalGroupPrice = 0;
+    const reservationIds = [];
+    const memberDetails = [];
+
+    for (let i = 0; i < members.length; i++) {
+      const member = members[i];
+      const { service1, service2, name, ...opts } = member;
+
+      if (!service1 || !service2 || !name) {
+        return res.status(400).json({ error: `Membre ${i + 1}: service et nom requis.` });
+      }
+
+      const calc = await utils.calculateTotal({ userId: null, service1, service2, ...opts });
+      if (calc.totalTime <= 0) {
+        return res.status(400).json({ error: `Membre ${i + 1}: durée invalide.` });
+      }
+
+      totalGroupTime += calc.totalTime;
+      totalGroupPrice += calc.totalPrice;
+
+      memberDetails.push({
+        name,
+        service1,
+        service2,
+        duration: calc.totalTime,
+        price: calc.totalPrice
+      });
+    }
+
+    const memberStartTime = new Date(`${meet_date}T${meet_hour}`);
+    let currentStartTime = memberStartTime;
+
+    const check = await utils.checkAvailability(meet_date, meet_hour, totalGroupTime);
+    if (!check.available) {
+      return res.status(409).json({ 
+        message: 'Créneau indisponible pour le groupe complet.', 
+        conflictDetails: check,
+        totalGroupTime 
+      });
+    }
+
+    const extra = await utils.getExtraCharge(meet_date, meet_hour);
+    if (extra && extra.amount) {
+      totalGroupPrice += parseFloat(extra.amount) * members.length;
+    }
+
+    for (let i = 0; i < members.length; i++) {
+      const member = members[i];
+      const { service1, service2, name, ...opts } = member;
+      const calc = await utils.calculateTotal({ userId: null, service1, service2, ...opts });
+
+      const memberHour = currentStartTime.toTimeString().slice(0, 5);
+      const id = generateId();
+
+      await executeQuery(
+        `INSERT INTO reservations (
+          id, user_id, service, coupe_service, barbe_service, design_service,
+          suplement_lastmeet, suplement_barbe, suplement_design, suplement_rasage,
+          details_coupe_degrade_level, details_coupe_hair_color, details_coupe_épaisseur,
+          details_barbe_type, details_barbe_trous,
+          meet_date, meet_hour, total_minutes, total_price,
+          group_id, group_member_name, group_position,
+          created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())`,
+        [
+          id, req.user.id, service1.toLowerCase(),
+          service1 === 'Coupes' ? service2 : null,
+          service1 === 'Barbes' ? service2 : null,
+          service1 === 'Design' ? service2 : null,
+          String(opts.supplement_lastmeet) === 'true' ? 1 : 0,
+          opts.supplement_barbe_type || null,
+          opts.supplement_design_type || null,
+          String(opts.supplement_rasage_pres) === 'true' ? 1 : 0,
+          opts.degrade_level || null, opts.hair_color || null, opts.hair_density || null,
+          opts.beard_type || null,
+          opts.beard_has_gaps !== undefined ? (opts.beard_has_gaps ? 1 : 0) : null,
+          meet_date, memberHour, calc.totalTime, calc.totalPrice,
+          groupId, name, i + 1
+        ]
+      );
+
+      reservationIds.push(id);
+      currentStartTime = new Date(currentStartTime.getTime() + calc.totalTime * 60000);
+    }
+
+    res.status(201).json({
+      message: 'Réservation de groupe créée.',
+      groupId,
+      reservationIds,
+      details: {
+        date: meet_date,
+        startHour: meet_hour,
+        totalDuration: totalGroupTime,
+        totalPrice: totalGroupPrice,
+        memberCount: members.length,
+        members: memberDetails
+      }
+    });
+
+  } catch (error) {
+    console.error('Create group reservation error:', error);
+    res.status(500).json({ message: 'Erreur serveur.' });
+  }
+});
+
+router.get('/reservations-api/group/:groupId', authentificateToken, async (req, res) => {
+  const { groupId } = req.params;
+
+  try {
+    const reservations = await executeQuery(
+      `SELECT r.*, u.first_name, u.last_name 
+       FROM reservations r 
+       JOIN users u ON r.user_id = u.id 
+       WHERE r.group_id = ? 
+       ORDER BY r.group_position ASC`,
+      [groupId]
+    );
+
+    if (!reservations.length) {
+      return res.status(404).json({ message: 'Groupe introuvable.' });
+    }
+
+    const [currentUser] = await executeQuery('SELECT id, is_admin FROM users WHERE id = ?', [req.user.id]);
+    
+    if (reservations[0].user_id !== req.user.id && !currentUser.is_admin) {
+      return res.status(403).json({ message: 'Accès non autorisé.' });
+    }
+
+    const totalDuration = reservations.reduce((sum, r) => sum + r.total_minutes, 0);
+    const totalPrice = reservations.reduce((sum, r) => sum + parseFloat(r.total_price), 0);
+
+    res.json({
+      groupId,
+      memberCount: reservations.length,
+      totalDuration,
+      totalPrice,
+      reservations
+    });
+
+  } catch (error) {
+    console.error('Get group reservation error:', error);
     res.status(500).json({ message: 'Erreur serveur.' });
   }
 });

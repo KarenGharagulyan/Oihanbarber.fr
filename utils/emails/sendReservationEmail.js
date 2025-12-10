@@ -1,10 +1,32 @@
 const path = require('path');
-const { sendEmail } = require('./utils/emailService');
+const { sendEmail } = require('./emailService');
+
+const generateGoogleCalendarUrl = (meet_date, meet_hour, totalTime, service1, service2) => {
+  const [hours, minutes] = meet_hour.split(':').map(Number);
+  const startDate = new Date(`${meet_date}T${meet_hour}:00`);
+  const endDate = new Date(startDate.getTime() + totalTime * 60000);
+  
+  const formatDate = (date) => {
+    return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  };
+  
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: `Rendez-vous Oihan Barber - ${service1} ${service2}`,
+    dates: `${formatDate(startDate)}/${formatDate(endDate)}`,
+    details: `Service: ${service1} - ${service2}\nDurée: ${totalTime} minutes\n\nMerci d'arriver 15 minutes avant votre rendez-vous.`,
+    location: '7 Avenue Charles Floquet, 64200 Biarritz, France',
+    ctz: 'Europe/Paris'
+  });
+  
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+};
 
 const sendReservationEmail = async (email, first_name, last_name, { service1, service2, meet_date, meet_hour, totalTime, totalPrice, reservationId }) => {
   
   const cancelUrl = `${process.env.FRONTEND_URL}/cancel/${reservationId}`;
   const settingsUrl = `${process.env.FRONTEND_URL}/account`;
+  const googleCalendarUrl = generateGoogleCalendarUrl(meet_date, meet_hour, totalTime, service1, service2);
 
   const bodyContent = `
     <p>Bonjour <strong>${first_name} ${last_name}</strong> 👋,</p>
@@ -37,6 +59,10 @@ const sendReservationEmail = async (email, first_name, last_name, { service1, se
     </p>
 
     <div style="text-align:center;margin-top:30px;">
+      <a href="${googleCalendarUrl}" 
+        style="display:inline-block;background-color:#4285f4;color:white;text-decoration:none;padding:12px 25px;border-radius:8px;font-size:16px;font-weight:bold;margin-right:10px;">
+        📅 Ajouter à Google Calendar
+      </a>
       <a href="${cancelUrl}" 
         style="display:inline-block;background-color:#e74c3c;color:white;text-decoration:none;padding:12px 25px;border-radius:8px;font-size:16px;font-weight:bold;">
         ❌ Annuler ma réservation
